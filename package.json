@@ -1,0 +1,20 @@
+{
+  "name": "itms-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:functional": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test tests/itms-login/functional --project=chromium --grep @functional",
+    "test:smoke": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test tests/itms-login/functional --project=chromium --grep @smoke",
+    "test:map-view": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test \"tests/Map view/map_view.spec.ts\" --project=chromium",
+    "test:home-page-entity-dropdown": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test tests/home-page/home_page_entity_dropdown.spec.ts --project=chromium",
+    "test:dashboard-functionalities": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test tests/home-page/dashboard_functionalities.spec.ts --project=chromium"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
