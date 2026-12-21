@@ -8,9 +8,35 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('GitHub Connectivity Test') {
+            steps {
+                bat '''
+                    echo =================================
+                    echo GITHUB DNS CHECK
+                    echo =================================
+                    nslookup github.com
+
+                    echo =================================
+                    echo GITHUB NETWORK CHECK
+                    echo =================================
+                    ping -n 4 github.com
+
+                    echo =================================
+                    echo GITHUB REPOSITORY CHECK
+                    echo =================================
+                    git ls-remote https://github.com/Prashanthkn023/ITMS-Automation_Playwright_Project.git
+
+                    echo =================================
+                    echo CONNECTIVITY TEST COMPLETED
+                    echo =================================
+                '''
             }
         }
 
