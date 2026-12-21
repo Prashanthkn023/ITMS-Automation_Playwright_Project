@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -6,6 +6,10 @@ pipeline {
         timestamps()
         disableConcurrentBuilds()
         skipDefaultCheckout(true)
+    }
+
+    environment {
+        ITMS_BASE_URL = 'https://itms.gctp.in'
     }
 
     stages {
@@ -94,3 +98,4 @@ pipeline {
         }
     }
 }
+```
