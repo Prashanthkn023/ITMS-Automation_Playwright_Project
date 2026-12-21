@@ -1,0 +1,117 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: functional\ITMS_Login_Functional.spec.ts >> ITMS Login Functional Testing >> ITMS-LOGIN-F03 - Login with unregistered username (empty username only) @functional
+- Location: tests\functional\ITMS_Login_Functional.spec.ts:32:5
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+```
+Error: page.goto: Test timeout of 60000ms exceeded.
+Call log:
+  - navigating to "https://itms.gctp.in/", waiting until "domcontentloaded"
+
+```
+
+# Test source
+
+```ts
+  1  | import { expect, Locator, Page } from '@playwright/test';
+  2  | 
+  3  | export class ITMSLoginPage {
+  4  |     readonly page: Page;
+  5  |     readonly usernameInput: Locator;
+  6  |     readonly passwordInput: Locator;
+  7  |     readonly loginButton: Locator;
+  8  |     readonly forgotPasswordButton: Locator;
+  9  |     readonly passwordToggleButton: Locator;
+  10 |     readonly errorMessage: Locator;
+  11 |     readonly forgotPasswordHeading: Locator;
+  12 |     readonly baseUrl: string;
+  13 |     readonly dashboardHeading: string;
+  14 | 
+  15 |     constructor(page: Page, messages?: { invalidCredentials: string; resetPageHeading: string; dashboardHeading?: string }) {
+  16 |         this.page = page;
+  17 |         if (!process.env.ITMS_BASE_URL) {
+  18 |             throw new Error('ITMS_BASE_URL environment variable is not configured. Aborting execution to prevent accidental production targeting.');
+  19 |         }
+  20 |         this.baseUrl = process.env.ITMS_BASE_URL;
+  21 |         this.usernameInput = this.page.getByPlaceholder('example@gctp.in', { exact: true });
+  22 |         this.passwordInput = this.page.getByPlaceholder('*******', { exact: true });
+  23 |         this.loginButton = this.page.getByRole('button', { name: 'Login', exact: true });
+  24 |         this.forgotPasswordButton = this.page.getByRole('button', { name: 'Forgot password ?', exact: true });
+  25 |         this.passwordToggleButton = this.page.getByRole('button', { name: 'toggle password visibility', exact: true });
+  26 |         this.errorMessage = this.page.getByText(messages?.invalidCredentials ?? '', { exact: true });
+  27 |         this.forgotPasswordHeading = this.page.getByRole('heading', { name: messages?.resetPageHeading ?? 'Forgot Password', exact: true });
+  28 |         this.dashboardHeading = messages?.dashboardHeading ?? 'INTEGRATED TRAFFIC MANAGEMENT SYSTEM';
+  29 |     }
+  30 | 
+  31 |     async goto(): Promise<void> {
+> 32 |         await this.page.goto(this.baseUrl, { waitUntil: 'domcontentloaded' });
+     |                         ^ Error: page.goto: Test timeout of 60000ms exceeded.
+  33 |         await this.expectOnLoginPage();
+  34 |     }
+  35 | 
+  36 |     async login(username: string, password: string): Promise<void> {
+  37 |         await this.fillUsername(username);
+  38 |         await this.fillPassword(password);
+  39 |         await this.clickLogin();
+  40 |     }
+  41 | 
+  42 |     async fillUsername(username: string): Promise<void> {
+  43 |         await this.usernameInput.fill(username);
+  44 |     }
+  45 | 
+  46 |     async fillPassword(password: string): Promise<void> {
+  47 |         await this.passwordInput.fill(password);
+  48 |     }
+  49 | 
+  50 |     async clickLogin(): Promise<void> {
+  51 |         await this.loginButton.click();
+  52 |     }
+  53 | 
+  54 |     async togglePasswordVisibility(): Promise<void> {
+  55 |         await this.passwordToggleButton.click();
+  56 |     }
+  57 | 
+  58 |     async clickForgotPassword(): Promise<void> {
+  59 |         await this.forgotPasswordButton.click();
+  60 |     }
+  61 | 
+  62 |     async setRememberMe(_checked: boolean): Promise<void> {
+  63 |         throw new Error('Remember Me control was not identifiable on the live page.');
+  64 |     }
+  65 | 
+  66 |     async logout(): Promise<void> {
+  67 |         throw new Error('Logout control could not be verified because live authentication was rejected.');
+  68 |     }
+  69 | 
+  70 |     getErrorMessage(): Locator {
+  71 |         return this.errorMessage;
+  72 |     }
+  73 | 
+  74 |     async expectOnLiveMaps(): Promise<void> {
+  75 |         const expectedUrl = new URL('/live-maps-itms', this.baseUrl).toString();
+  76 |         await expect(this.page).toHaveURL(expectedUrl);
+  77 |         await expect(this.page.getByText(this.dashboardHeading, { exact: false })).toBeVisible();
+  78 |     }
+  79 | 
+  80 |     async expectOnLoginPage(): Promise<void> {
+  81 |         await expect(this.usernameInput).toBeVisible();
+  82 |         await expect(this.passwordInput).toBeVisible();
+  83 |     }
+  84 | }
+  85 | 
+  86 | // Backward-compatible export for existing imports.
+  87 | export { ITMSLoginPage as ITMSLoginpage };
+  88 | 
+```

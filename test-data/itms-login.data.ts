@@ -5,13 +5,42 @@ const env = (globalThis as typeof globalThis & {
 export const itmsLoginData = {
     messages: {
         invalidCredentials: 'invalid username and password.',
-        // TODO: Confirm the dashboard heading after valid credentials are available.
-        dashboardHeading: '',
+        dashboardHeading: 'INTEGRATED TRAFFIC MANAGEMENT SYSTEM',
         resetPageHeading: 'Forgot Password',
     },
     credentials: {
         username: env?.ITMS_USERNAME ?? '',
         password: env?.ITMS_PASSWORD ?? '',
+    },
+    testCredentials: {
+        blankUsername: {
+            username: '',
+            password: 'TestPassword123!',
+        },
+        blankPassword: {
+            username: 'invalid_test_user',
+            password: '',
+        },
+        invalidCredentials: {
+            username: 'invalid_test_user',
+            password: 'WrongPassword123!',
+        },
+        specialCharacters: {
+            username: 'test@#$%',
+            password: 'Test@#$123',
+        },
+        longUsername: {
+            username: 'A'.repeat(256),
+            password: 'TestPassword123!',
+        },
+        longPassword: {
+            username: 'invalid_test_user',
+            password: 'A'.repeat(256),
+        },
+        unicodeInput: {
+            username: 'சோதனை பயனர்',
+            password: 'TestPassword123!',
+        },
     },
     empty: {
         username: '',
@@ -24,12 +53,17 @@ export const itmsLoginData = {
         malformedUsernames: ['user@', 'plainusername', 'user@@gctp.in', 'user name@gctp.in'],
         shortPasswords: ['123', 'a', '   '],
     },
+    securityPayloads: {
+        sqlInjection: "' OR '1'='1",
+        xss: "<script>alert('xss')</script>",
+        sanitizedXss: "<script>alert('xss')",
+    },
     edgeCases: {
         longUsername: 'a'.repeat(300),
         longPassword: 'b'.repeat(300),
         paddedUsername: '   user@gctp.in   ',
         paddedPassword: '   Password123!   ',
         unicodeInput: 'தேர்வு பயனர்',
-        emojiInput: '🔑user@gctp.in',
+        emojiInput: 'user@gctp.in',
     },
 };

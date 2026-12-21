@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import { gotoWithRetry } from '../utils/navigation';
 
 const HOME_ROUTE = '/live-maps-itms';
 export const homePageEntityData = {
@@ -46,7 +47,7 @@ export class HomePageEntityDropdown {
     }
 
     async goto(): Promise<void> {
-        await this.page.goto(new URL(HOME_ROUTE, this.baseUrl).toString());
+        await gotoWithRetry(this.page, new URL(HOME_ROUTE, this.baseUrl).toString());
     }
 
     async openEntityDropdown(selectedEntity = homePageEntityData.homeEntity): Promise<void> {

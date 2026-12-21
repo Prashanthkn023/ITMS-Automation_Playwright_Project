@@ -10,7 +10,7 @@ test.describe('ITMS Login Reliability Testing', () => {
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await loginPage.goto();
         for (let i = 0; i < 3; i++) {
-            await loginPage.login(itmsLoginData.wrongUsernameFor(itmsLoginData.credentials.username), 'WrongPass123!');
+            await loginPage.login(itmsLoginData.testCredentials.invalidCredentials.username, itmsLoginData.testCredentials.invalidCredentials.password);
             await expect(loginPage.getErrorMessage()).toBeVisible();
         }
     });
@@ -36,7 +36,7 @@ test.describe('ITMS Login Reliability Testing', () => {
 
     test('ITMS-LOGIN-R05 - Concurrent login from two browsers @reliability', async ({ browser }) => {
         test.setTimeout(60_000);
-        test.skip(!itmsLoginData.credentials.username, 'Skipped: concurrent login flow requires configured non-production credentials.');
+        test.skip(!itmsLoginData.credentials.username || !itmsLoginData.credentials.password, 'Skipped: concurrent login flow requires configured non-production credentials.');
         const context1 = await browser.newContext();
         const context2 = await browser.newContext();
         const page1 = await context1.newPage();
@@ -60,8 +60,8 @@ test.describe('ITMS Login Reliability Testing', () => {
     test('ITMS-LOGIN-R06 - Multiple rapid Login clicks @reliability', async ({ page }) => {
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await loginPage.goto();
-        await loginPage.fillUsername(itmsLoginData.credentials.username);
-        await loginPage.fillPassword('SomePassword123!');
+        await loginPage.fillUsername(itmsLoginData.testCredentials.invalidCredentials.username);
+        await loginPage.fillPassword(itmsLoginData.testCredentials.invalidCredentials.password);
         await Promise.all([
             loginPage.clickLogin(),
             loginPage.clickLogin(),

@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import { gotoWithRetry } from '../utils/navigation';
 
 export class ITMSLoginPage {
     readonly page: Page;
@@ -10,21 +11,27 @@ export class ITMSLoginPage {
     readonly errorMessage: Locator;
     readonly forgotPasswordHeading: Locator;
     readonly baseUrl: string;
+    readonly dashboardHeading: string;
 
-    constructor(page: Page, messages?: { invalidCredentials: string; resetPageHeading: string }) {
+    constructor(page: Page, messages?: { invalidCredentials: string; resetPageHeading: string; dashboardHeading?: string }) {
         this.page = page;
-        this.baseUrl = process.env.ITMS_BASE_URL || 'https://itms.gctp.in';
+        if (!process.env.ITMS_BASE_URL) {
+            throw new Error('ITMS_BASE_URL environment variable is not configured. Aborting execution to prevent accidental production targeting.');
+        }
+        this.baseUrl = process.env.ITMS_BASE_URL;
         this.usernameInput = this.page.getByPlaceholder('example@gctp.in', { exact: true });
         this.passwordInput = this.page.getByPlaceholder('*******', { exact: true });
         this.loginButton = this.page.getByRole('button', { name: 'Login', exact: true });
         this.forgotPasswordButton = this.page.getByRole('button', { name: 'Forgot password ?', exact: true });
         this.passwordToggleButton = this.page.getByRole('button', { name: 'toggle password visibility', exact: true });
         this.errorMessage = this.page.getByText(messages?.invalidCredentials ?? '', { exact: true });
-        this.forgotPasswordHeading = this.page.getByRole('heading', { name: messages?.resetPageHeading ?? '', exact: true });
+        this.forgotPasswordHeading = this.page.getByRole('heading', { name: messages?.resetPageHeading ?? 'Forgot Password', exact: true });
+        this.dashboardHeading = messages?.dashboardHeading ?? 'INTEGRATED TRAFFIC MANAGEMENT SYSTEM';
     }
 
     async goto(): Promise<void> {
-        await this.page.goto(this.baseUrl);
+        await gotoWithRetry(this.page, this.baseUrl);
+        await this.expectOnLoginPage();
     }
 
     async login(username: string, password: string): Promise<void> {
@@ -65,13 +72,15 @@ export class ITMSLoginPage {
         return this.errorMessage;
     }
 
-    async expectOnDashboard(): Promise<void> {
-        await expect(this.page).not.toHaveURL('https://itms.gctp.in/');
+    async expectOnLiveMaps(): Promise<void> {
+        const expectedUrl = new URL('/live-maps-itms', this.baseUrl).toString();
+        await expect(this.page).toHaveURL(expectedUrl);
+        await expect(this.page.getByText(this.dashboardHeading, { exact: false })).toBeVisible();
     }
 
     async expectOnLoginPage(): Promise<void> {
-        await expect(this.usernameInput).toBeVisible();
-        await expect(this.passwordInput).toBeVisible();
+        await expect(this.usernameInput).toBeVisible({ timeout: 20_000 });
+        await expect(this.passwordInput).toBeVisible({ timeout: 20_000 });
     }
 }
 

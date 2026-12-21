@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import { gotoWithRetry } from '../utils/navigation';
 
 const MAP_ROUTE = '/live-maps-itms';
 const LAYER_NAMES = [
@@ -36,7 +37,7 @@ export class MapViewPage {
     constructor(page: Page) {
         this.page = page;
         this.baseUrl = process.env.ITMS_BASE_URL ?? 'https://itms.gctp.in';
-        this.heading = page.getByText('INTEGRATED TRAFFIC MANAGEMENT', { exact: true });
+        this.heading = page.getByText('INTEGRATED TRAFFIC MANAGEMENT SYSTEM', { exact: false });
         this.mapCanvas = page.locator('canvas').first();
         this.zoomInButton = page.getByRole('button', { name: '+', exact: true });
         this.zoomOutButton = page.getByRole('button', { name: '−', exact: true });
@@ -49,7 +50,7 @@ export class MapViewPage {
 
     async goto(): Promise<void> {
         await this.withErrorContext('open the map view', async () => {
-            await this.page.goto(new URL(MAP_ROUTE, this.baseUrl).toString());
+            await gotoWithRetry(this.page, new URL(MAP_ROUTE, this.baseUrl).toString());
         });
     }
 

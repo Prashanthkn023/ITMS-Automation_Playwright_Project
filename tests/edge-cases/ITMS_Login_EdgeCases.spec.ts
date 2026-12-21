@@ -3,8 +3,10 @@ import { itmsLoginData } from '../../test-data/itms-login.data';
 
 test.describe('ITMS Login Corner and Edge Case Testing', () => {
     test('ITMS-LOGIN-EDGE-01 - Extreme input lengths (boundary value analysis) @edge', async ({ loginPage }) => {
+        test.setTimeout(60_000);
         try {
             await loginPage.expectOnLoginPage();
+            await loginPage.usernameInput.waitFor({ state: 'visible' });
             await loginPage.fillUsername(itmsLoginData.edgeCases.longUsername);
             await loginPage.fillPassword(itmsLoginData.edgeCases.longPassword);
             await expect(loginPage.usernameInput).toBeVisible();
@@ -15,8 +17,10 @@ test.describe('ITMS Login Corner and Edge Case Testing', () => {
     });
 
     test('ITMS-LOGIN-EDGE-02 - Leading and trailing whitespace padding @edge', async ({ loginPage }) => {
+        test.setTimeout(60_000);
         try {
             await loginPage.expectOnLoginPage();
+            await loginPage.usernameInput.waitFor({ state: 'visible' });
             await loginPage.fillUsername(itmsLoginData.edgeCases.paddedUsername);
             await loginPage.fillPassword(itmsLoginData.edgeCases.paddedPassword);
             await loginPage.clickLogin();
@@ -27,8 +31,10 @@ test.describe('ITMS Login Corner and Edge Case Testing', () => {
     });
 
     test('ITMS-LOGIN-EDGE-03 - Unicode and emoji input handling @edge', async ({ loginPage }) => {
+        test.setTimeout(60_000);
         try {
             await loginPage.expectOnLoginPage();
+            await loginPage.usernameInput.waitFor({ state: 'visible' });
             await loginPage.fillUsername(itmsLoginData.edgeCases.unicodeInput);
             await loginPage.fillPassword(itmsLoginData.edgeCases.emojiInput);
             await loginPage.clickLogin();
@@ -39,10 +45,12 @@ test.describe('ITMS Login Corner and Edge Case Testing', () => {
     });
 
     test('ITMS-LOGIN-EDGE-04 - Rapid multiple login button clicks (debouncing) @edge', async ({ loginPage }) => {
+        test.setTimeout(60_000);
         try {
             await loginPage.expectOnLoginPage();
-            await loginPage.fillUsername('user@gctp.in');
-            await loginPage.fillPassword('Password123!');
+            await loginPage.usernameInput.waitFor({ state: 'visible' });
+            await loginPage.fillUsername(itmsLoginData.testCredentials.invalidCredentials.username);
+            await loginPage.fillPassword(itmsLoginData.testCredentials.invalidCredentials.password);
             await Promise.all([
                 loginPage.clickLogin(),
                 loginPage.clickLogin(),

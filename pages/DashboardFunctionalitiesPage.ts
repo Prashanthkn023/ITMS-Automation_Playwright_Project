@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
+import { gotoWithRetry } from '../utils/navigation';
 
 const DASHBOARD_ROUTE = '/live-maps-itms';
 
@@ -38,7 +39,7 @@ export class DashboardFunctionalitiesPage {
     }
 
     async goto(): Promise<void> {
-        await this.page.goto(new URL(DASHBOARD_ROUTE, this.baseUrl).toString());
+        await gotoWithRetry(this.page, new URL(DASHBOARD_ROUTE, this.baseUrl).toString());
     }
 
     async verifyNotificationSettings(): Promise<void> {

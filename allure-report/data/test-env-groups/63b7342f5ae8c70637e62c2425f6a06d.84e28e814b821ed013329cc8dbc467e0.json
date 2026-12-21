@@ -1,0 +1,1 @@
+{"id":"63b7342f5ae8c70637e62c2425f6a06d.84e28e814b821ed013329cc8dbc467e0","fullName":"security/ITMS_Login_Security.spec.ts › ITMS Login Security Testing › ITMS-LOGIN-S03 - XSS payload handling in username @security","name":"ITMS-LOGIN-S03 - XSS payload handling in username @security","status":"broken","testResultsByEnv":{"default":"23dcf9b718762eb541a3ba5d1be61372"}}

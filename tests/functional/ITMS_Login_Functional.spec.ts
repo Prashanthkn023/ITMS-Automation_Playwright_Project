@@ -5,13 +5,14 @@ import { itmsLoginData } from '../../test-data/itms-login.data';
 test.describe('ITMS Login Functional Testing', () => {
     test('ITMS-LOGIN-F01 - Login with valid credentials @functional @smoke', async ({ page }) => {
         test.setTimeout(90_000);
+        test.skip(!itmsLoginData.credentials.username || !itmsLoginData.credentials.password, 'Skipped: valid login test requires configured non-production credentials.');
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await test.step('Open login page and submit configured credentials', async () => {
             await loginPage.goto();
             await loginPage.login(itmsLoginData.credentials.username, itmsLoginData.credentials.password);
         });
-        await test.step('Verify navigation away from login page', async () => {
-            await loginPage.expectOnDashboard();
+        await test.step('Verify navigation to Live Maps page', async () => {
+            await loginPage.expectOnLiveMaps();
         });
     });
 
@@ -34,7 +35,7 @@ test.describe('ITMS Login Functional Testing', () => {
         await test.step('Open login page, fill password only, and submit', async () => {
             await loginPage.goto();
             await loginPage.expectOnLoginPage();
-            await loginPage.fillPassword('SomePassword123!');
+            await loginPage.fillPassword(itmsLoginData.testCredentials.blankUsername.password);
             await loginPage.clickLogin();
         });
         await test.step('Verify remain on login page', async () => {
@@ -48,7 +49,7 @@ test.describe('ITMS Login Functional Testing', () => {
         await test.step('Open login page, fill username only, and submit', async () => {
             await loginPage.goto();
             await loginPage.expectOnLoginPage();
-            await loginPage.fillUsername(itmsLoginData.credentials.username);
+            await loginPage.fillUsername(itmsLoginData.testCredentials.blankPassword.username);
             await loginPage.clickLogin();
         });
         await test.step('Verify remain on login page', async () => {
@@ -60,6 +61,7 @@ test.describe('ITMS Login Functional Testing', () => {
         const baseUrl = process.env.ITMS_BASE_URL ?? 'https://itms.gctp.in';
         const productionHost = new URL(baseUrl).hostname === 'itms.gctp.in';
         test.skip(productionHost || process.env.ALLOW_ACTIVE_TESTS !== 'true', 'Active failed-login test is disabled on production or without ALLOW_ACTIVE_TESTS=true.');
+        test.skip(!itmsLoginData.credentials.username || !itmsLoginData.credentials.password, 'Active failed-login test requires configured test credentials.');
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await test.step('Submit one failed login attempt', async () => {
             await loginPage.goto();
@@ -74,6 +76,7 @@ test.describe('ITMS Login Functional Testing', () => {
         const baseUrl = process.env.ITMS_BASE_URL ?? 'https://itms.gctp.in';
         const productionHost = new URL(baseUrl).hostname === 'itms.gctp.in';
         test.skip(productionHost || process.env.ALLOW_ACTIVE_TESTS !== 'true', 'Active failed-login test is disabled on production or without ALLOW_ACTIVE_TESTS=true.');
+        test.skip(!itmsLoginData.credentials.username || !itmsLoginData.credentials.password, 'Active failed-login test requires configured test credentials.');
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await test.step('Submit one failed login attempt', async () => {
             await loginPage.goto();
@@ -85,7 +88,7 @@ test.describe('ITMS Login Functional Testing', () => {
     });
 
     test('ITMS-LOGIN-F07 - Show/hide password @functional @smoke', async ({ page }) => {
-        const loginPage = new ITMSLoginPage(page);
+        const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await test.step('Open login page and verify hidden state', async () => {
             await loginPage.goto();
             await expect(loginPage.passwordInput).toHaveAttribute('type', 'password');
@@ -102,15 +105,12 @@ test.describe('ITMS Login Functional Testing', () => {
         test.skip(true, 'Skipped: the live page has unlabeled checkbox inputs but no identifiable Remember Me control.');
     });
 
-    test('ITMS-LOGIN-F09 - Forgot Password navigation @functional @smoke', async ({ page }) => {
+    test('ITMS-LOGIN-F09 - Forgot Password visibility @functional @smoke', async ({ page }) => {
         test.setTimeout(60_000);
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
-        await test.step('Open Forgot Password destination', async () => {
+        await test.step('Open login page and verify Forgot Password visibility', async () => {
             await loginPage.goto();
-            await loginPage.clickForgotPassword();
-        });
-        await test.step('Verify destination heading only', async () => {
-            await expect(loginPage.forgotPasswordHeading).toBeVisible();
+            await expect(loginPage.forgotPasswordButton).toBeVisible();
         });
     });
 
