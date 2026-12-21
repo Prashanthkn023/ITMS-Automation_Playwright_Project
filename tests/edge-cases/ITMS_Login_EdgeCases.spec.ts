@@ -2,18 +2,21 @@ import { test, expect } from '../../fixtures/login.fixture';
 import { itmsLoginData } from '../../test-data/itms-login.data';
 
 test.describe('ITMS Login Corner and Edge Case Testing', () => {
-    test('ITMS-LOGIN-EDGE-01 - Extreme input lengths (boundary value analysis) @edge', async ({ loginPage }) => {
-        test.setTimeout(60_000);
-        try {
-            await loginPage.expectOnLoginPage();
-            await loginPage.usernameInput.waitFor({ state: 'visible' });
-            await loginPage.fillUsername(itmsLoginData.edgeCases.longUsername);
-            await loginPage.fillPassword(itmsLoginData.edgeCases.longPassword);
-            await expect(loginPage.usernameInput).toBeVisible();
-            await expect(loginPage.passwordInput).toBeVisible();
-        } catch (error) {
-            throw new Error(`Failed extreme input lengths edge case test: ${error}`);
-        }
+    test.describe('ITMS-LOGIN-EDGE-01 Timeout Configuration', () => {
+        test.describe.configure({ timeout: 60_000 });
+
+        test('ITMS-LOGIN-EDGE-01 - Extreme input lengths (boundary value analysis) @edge', async ({ loginPage }) => {
+            try {
+                await loginPage.expectOnLoginPage();
+                await loginPage.usernameInput.waitFor({ state: 'visible' });
+                await loginPage.fillUsername(itmsLoginData.edgeCases.longUsername);
+                await loginPage.fillPassword(itmsLoginData.edgeCases.longPassword);
+                await expect(loginPage.usernameInput).toBeVisible();
+                await expect(loginPage.passwordInput).toBeVisible();
+            } catch (error) {
+                throw new Error(`Failed extreme input lengths edge case test: ${error}`);
+            }
+        });
     });
 
     test('ITMS-LOGIN-EDGE-02 - Leading and trailing whitespace padding @edge', async ({ loginPage }) => {
