@@ -67,7 +67,7 @@ pipeline {
                         passwordVariable: 'ITMS_PASSWORD'
                     )
                 ]) {
-                    bat 'npx playwright test'
+                    bat 'npx playwright test --project=chromium --workers=1'
                 }
             }
         }
