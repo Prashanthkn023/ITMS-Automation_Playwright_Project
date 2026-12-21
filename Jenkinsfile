@@ -5,6 +5,7 @@ pipeline {
     options {
         timestamps()
         disableConcurrentBuilds()
+        skipDefaultCheckout(true)
     }
 
     stages {
@@ -33,6 +34,8 @@ pipeline {
                     echo =================================
                     git ls-remote https://github.com/Prashanthkn023/ITMS-Automation_Playwright_Project.git
 
+                    if errorlevel 1 exit /b 1
+
                     echo =================================
                     echo CONNECTIVITY TEST COMPLETED
                     echo =================================
@@ -43,6 +46,12 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 bat 'npm ci'
+            }
+        }
+
+        stage('Install Playwright Browsers') {
+            steps {
+                bat 'npx playwright install chromium firefox webkit'
             }
         }
 
@@ -70,8 +79,10 @@ pipeline {
         }
 
         cleanup {
-            archiveArtifacts artifacts: 'allure-results/**',
-                             allowEmptyArchive: true
+            archiveArtifacts(
+                artifacts: 'allure-results/**',
+                allowEmptyArchive: true
+            )
         }
     }
 }
