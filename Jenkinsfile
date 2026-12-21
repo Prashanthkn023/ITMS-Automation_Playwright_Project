@@ -57,7 +57,15 @@ pipeline {
 
         stage('Run ITMS Playwright Tests') {
             steps {
-                bat 'npx playwright test'
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'itms_login',
+                        usernameVariable: 'ITMS_USERNAME',
+                        passwordVariable: 'ITMS_PASSWORD'
+                    )
+                ]) {
+                    bat 'npx playwright test'
+                }
             }
         }
     }
