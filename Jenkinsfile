@@ -59,7 +59,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'itms_login',
+                        credentialsId: 'ITMS_LOGIN',
                         usernameVariable: 'ITMS_USERNAME',
                         passwordVariable: 'ITMS_PASSWORD'
                     )
