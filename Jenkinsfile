@@ -15,7 +15,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     checkout scm
                 }
             }
@@ -23,7 +23,7 @@ pipeline {
 
         stage('GitHub Connectivity Test') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     bat '''
                         echo =================================
                         echo GITHUB DNS CHECK
@@ -52,7 +52,7 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     bat 'npm ci'
                 }
             }
@@ -60,7 +60,7 @@ pipeline {
 
         stage('Install Playwright Browsers') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     bat 'npx playwright install chromium firefox webkit'
                 }
             }
@@ -68,7 +68,7 @@ pipeline {
 
         stage('Run ITMS Playwright Tests') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     withCredentials([
                         usernamePassword(
                             credentialsId: 'ITMS_LOGIN',
@@ -84,7 +84,7 @@ pipeline {
 
         stage('Archive Build Artifacts') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     archiveArtifacts(
                         artifacts: 'test-results/**, allure-results/**, ITMS_Automation_Report.xlsx, automation-results.json',
                         allowEmptyArchive: true
@@ -95,7 +95,7 @@ pipeline {
 
         stage('Send Email Notification') {
             steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchAll: true) {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     script {
                         def totalTests = 0
                         def passedTests = 0
