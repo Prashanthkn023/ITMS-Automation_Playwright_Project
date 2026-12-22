@@ -225,7 +225,7 @@ pipeline {
 
                 emailext(
                     from: 'prashanthnagarajkn@gmail.com',
-                    to: 'prashanthkn@outlook.com',
+                    to: 'prashanthnagarajkn@outlook.com',
                     subject: "ITMS AUTOMATION – TEST REPORT ${env.BUILD_NUMBER}",
                     mimeType: 'text/html',
                     attachmentsPattern: excelAttachment,

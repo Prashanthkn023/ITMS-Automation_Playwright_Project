@@ -49,6 +49,8 @@ export class ITMSLoginPage {
     }
 
     async clickLogin(): Promise<void> {
+        await expect(this.loginButton).toBeVisible();
+        await expect(this.loginButton).toBeEnabled();
         await this.loginButton.click();
     }
 
@@ -81,6 +83,7 @@ export class ITMSLoginPage {
     async expectOnLoginPage(): Promise<void> {
         await expect(this.usernameInput).toBeVisible({ timeout: 20_000 });
         await expect(this.passwordInput).toBeVisible({ timeout: 20_000 });
+        await expect(this.loginButton).toBeVisible({ timeout: 20_000 });
     }
 }
 

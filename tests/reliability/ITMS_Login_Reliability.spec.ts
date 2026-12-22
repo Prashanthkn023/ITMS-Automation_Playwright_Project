@@ -26,12 +26,16 @@ test.describe('ITMS Login Reliability Testing', () => {
     test('ITMS-LOGIN-R04 - Network request abortion/interception during login flow @reliability', async ({ page }) => {
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await loginPage.goto();
-        await loginPage.fillUsername(itmsLoginData.credentials.username);
-        await page.route('**/api/**', route => route.abort());
-        await loginPage.fillPassword(itmsLoginData.credentials.password);
-        await loginPage.clickLogin();
-        await expect(loginPage.usernameInput).toBeVisible();
-        await page.unroute('**/api/**');
+        await loginPage.expectOnLoginPage();
+        try {
+            await page.route('**/api/**', route => route.abort());
+            await loginPage.fillUsername(itmsLoginData.credentials.username);
+            await loginPage.fillPassword(itmsLoginData.credentials.password);
+            await loginPage.clickLogin();
+            await expect(loginPage.usernameInput).toBeVisible();
+        } finally {
+            await page.unroute('**/api/**');
+        }
     });
 
     test('ITMS-LOGIN-R05 - Concurrent login from two browsers @reliability', async ({ browser }) => {
@@ -45,8 +49,15 @@ test.describe('ITMS Login Reliability Testing', () => {
         const loginPage1 = new ITMSLoginPage(page1, itmsLoginData.messages);
         const loginPage2 = new ITMSLoginPage(page2, itmsLoginData.messages);
 
-        await loginPage1.goto();
-        await loginPage2.goto();
+        await Promise.all([
+            loginPage1.goto(),
+            loginPage2.goto(),
+        ]);
+
+        await Promise.all([
+            loginPage1.expectOnLoginPage(),
+            loginPage2.expectOnLoginPage(),
+        ]);
 
         await Promise.all([
             loginPage1.login(itmsLoginData.credentials.username, itmsLoginData.credentials.password),
@@ -60,8 +71,10 @@ test.describe('ITMS Login Reliability Testing', () => {
     test('ITMS-LOGIN-R06 - Multiple rapid Login clicks @reliability', async ({ page }) => {
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await loginPage.goto();
+        await loginPage.expectOnLoginPage();
         await loginPage.fillUsername(itmsLoginData.testCredentials.invalidCredentials.username);
         await loginPage.fillPassword(itmsLoginData.testCredentials.invalidCredentials.password);
+        await expect(loginPage.loginButton).toBeVisible();
         await Promise.all([
             loginPage.clickLogin(),
             loginPage.clickLogin(),
