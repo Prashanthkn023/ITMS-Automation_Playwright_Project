@@ -59,7 +59,8 @@ test.describe('ITMS Login Corner and Edge Case Testing', () => {
                 loginPage.clickLogin(),
                 loginPage.clickLogin(),
             ]);
-            await loginPage.expectOnLoginPage();
+            await expect(loginPage.usernameInput).toBeVisible();
+            await expect(loginPage.passwordInput).toBeVisible();
         } catch (error) {
             throw new Error(`Failed rapid multiple login clicks edge case test: ${error}`);
         }
