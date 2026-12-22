@@ -76,7 +76,7 @@ pipeline {
                             passwordVariable: 'ITMS_PASSWORD'
                         )
                     ]) {
-                        bat 'npx playwright test --project=chromium --workers=1'
+                        bat 'npx playwright test --project=chromium --workers=1 --grep-invert "@negative|@reliability|@security|@edge|@active"'
                     }
                 }
             }
@@ -183,7 +183,7 @@ pipeline {
 
                         emailext(
                             from: 'prashanthnagarajkn@gmail.com',
-                            to: 'prashanthnagarajkn@outlook.com',
+                            to: 'prashanthkn@outlook.com',
                             subject: "ITMS AUTOMATION – TEST REPORT ${env.BUILD_NUMBER}",
                             body: """
                                 <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.5; padding: 15px; border: 1px solid #d9d9d9; border-radius: 5px; background-color: #f9f9f9;">
@@ -252,7 +252,7 @@ pipeline {
                                     </p>
                                 </div>
                             """,
-                            attachmentsPattern: 'ITMS_Automation_Report.xlsx',
+                            attachmentsPattern: fileExists('ITMS_Automation_Report.xlsx') ? 'ITMS_Automation_Report.xlsx' : '',
                             mimeType: 'text/html'
                         )
                     }

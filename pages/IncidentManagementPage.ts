@@ -23,7 +23,7 @@ export class IncidentManagementPage {
         this.baseUrl = process.env.ITMS_BASE_URL ?? 'https://itms.gctp.in';
         this.menuButton = page.getByRole('button', { name: /menu|navigation|toggle drawer/i }).first();
         this.incidentManagementMenuItem = page.getByRole('button', { name: 'Incident Management', exact: true }).or(page.getByText('Incident Management', { exact: true }));
-        this.incidentOverviewHeading = page.getByText('Incidents Overview', { exact: false }).or(page.getByRole('heading', { name: 'Incident Management' }));
+        this.incidentOverviewHeading = page.getByRole('heading', { name: 'Incidents Overview' });
         this.searchInput = page.getByPlaceholder('Search', { exact: false }).or(page.getByRole('textbox', { name: 'Search' }));
         this.filterTableButton = page.getByRole('button', { name: /filter table|filter/i });
         this.viewColumnButton = page.getByRole('button', { name: /view column|columns/i });
@@ -47,7 +47,7 @@ export class IncidentManagementPage {
     }
 
     async expectOverviewVisible(): Promise<void> {
-        await expect(this.page.getByText('Incidents Overview', { exact: false })).toBeVisible({ timeout: 20_000 });
+        await expect(this.incidentOverviewHeading).toBeVisible({ timeout: 20_000 });
     }
 
     async searchIncident(keyword: string): Promise<void> {
