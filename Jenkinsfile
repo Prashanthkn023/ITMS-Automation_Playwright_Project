@@ -5,6 +5,7 @@ pipeline {
         timestamps()
         disableConcurrentBuilds()
         skipDefaultCheckout(true)
+        timeout(time: 60, unit: 'MINUTES')
     }
 
     environment {
@@ -17,6 +18,19 @@ pipeline {
             steps {
                 catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     checkout scm
+                }
+            }
+        }
+
+        stage('Clean Old Results') {
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    bat '''
+                        if exist automation-results.json del /q automation-results.json
+                        if exist ITMS_Automation_Report.xlsx del /q ITMS_Automation_Report.xlsx
+                        if exist allure-results rmdir /s /q allure-results
+                        if exist test-results rmdir /s /q test-results
+                    '''
                 }
             }
         }
@@ -61,7 +75,7 @@ pipeline {
         stage('Install Playwright Browsers') {
             steps {
                 catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                    bat 'npx playwright install chromium firefox webkit'
+                    bat 'npx playwright install chromium'
                 }
             }
         }
@@ -97,6 +111,8 @@ pipeline {
     post {
         always {
             script {
+                echo 'POST-1: post script started'
+
                 def totalTests = 0
                 def passedTests = 0
                 def failedTests = 0
@@ -204,6 +220,8 @@ pipeline {
                 def excelAttachment = fileExists('ITMS_Automation_Report.xlsx')
                     ? 'ITMS_Automation_Report.xlsx'
                     : ''
+
+                echo "POST-2: sending email, total tests = ${totalTests}"
 
                 emailext(
                     from: 'prashanthnagarajkn@gmail.com',
@@ -324,6 +342,8 @@ pipeline {
                         </div>
                     """
                 )
+
+                echo 'POST-3: emailext step finished'
             }
 
             allure([
