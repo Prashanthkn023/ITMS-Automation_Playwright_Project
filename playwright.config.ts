@@ -27,10 +27,10 @@ export default defineConfig({
   timeout: 90_000,
 
   // Failures can be retried
-  retries: 2,
+  retries: 0,
 
   // Limit workers
-  workers: 2,
+  workers: 5,
 
   // Reporters
   reporter: [
