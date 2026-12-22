@@ -1,6 +1,7 @@
 import { test as base } from '@playwright/test';
 import { ITMSLoginPage } from '../pages/ITMSLoginPage';
 import { itmsLoginData } from '../test-data/itms-login.data';
+import { gotoWithRetry } from '../utils/navigation';
 
 type LoginFixtures = {
     loginPage: ITMSLoginPage;
@@ -9,15 +10,16 @@ type LoginFixtures = {
 export const test = base.extend<LoginFixtures>({
     loginPage: async ({ page }, use) => {
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
-        const username = itmsLoginData.credentials.username;
-        const password = itmsLoginData.credentials.password;
+        const liveMapsUrl = new URL('/live-maps-itms', loginPage.baseUrl).toString();
 
-        await loginPage.goto();
+        // Navigate to live maps using saved storageState session
+        await gotoWithRetry(page, liveMapsUrl);
 
         try {
-            const isLoginPage = await loginPage.usernameInput.isVisible({ timeout: 5_000 }).catch(() => false);
-            if (isLoginPage && username && password) {
-                await loginPage.login(username, password);
+            // Handle expired session safely: if redirected to login page, re-authenticate using credentials
+            const isLoginPage = await loginPage.usernameInput.isVisible({ timeout: 3_000 }).catch(() => false);
+            if (isLoginPage && itmsLoginData.credentials.username && itmsLoginData.credentials.password) {
+                await loginPage.login(itmsLoginData.credentials.username, itmsLoginData.credentials.password);
                 await loginPage.expectOnLiveMaps();
             } else {
                 await loginPage.expectOnLiveMaps();

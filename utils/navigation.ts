@@ -15,7 +15,7 @@ const RETRY_DELAY_MS = 3_000;
 export async function gotoWithRetry(
     page: Page,
     url: string,
-    options: Parameters<Page['goto']>[1] = { waitUntil: 'domcontentloaded' },
+    options: Parameters<Page['goto']>[1] = { waitUntil: 'domcontentloaded', timeout: 60_000 },
     attempts = DEFAULT_ATTEMPTS,
 ): Promise<void> {
     let lastError: unknown;

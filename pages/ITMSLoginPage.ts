@@ -19,8 +19,8 @@ export class ITMSLoginPage {
             throw new Error('ITMS_BASE_URL environment variable is not configured. Aborting execution to prevent accidental production targeting.');
         }
         this.baseUrl = process.env.ITMS_BASE_URL;
-        this.usernameInput = this.page.getByPlaceholder('example@gctp.in', { exact: true });
-        this.passwordInput = this.page.getByPlaceholder('*******', { exact: true });
+        this.usernameInput = this.page.getByPlaceholder('example@gctp.in', { exact: true }).or(this.page.locator('input[type="text"], input[type="email"]').first());
+        this.passwordInput = this.page.getByPlaceholder('*******', { exact: true }).or(this.page.locator('input[type="password"]')).first();
         this.loginButton = this.page.getByRole('button', { name: 'Login', exact: true });
         this.forgotPasswordButton = this.page.getByRole('button', { name: 'Forgot password ?', exact: true });
         this.passwordToggleButton = this.page.getByRole('button', { name: 'toggle password visibility', exact: true });

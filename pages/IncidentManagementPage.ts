@@ -23,7 +23,7 @@ export class IncidentManagementPage {
         this.baseUrl = process.env.ITMS_BASE_URL ?? 'https://itms.gctp.in';
         this.menuButton = page.getByRole('button', { name: /menu|navigation|toggle drawer/i }).first();
         this.incidentManagementMenuItem = page.getByRole('button', { name: 'Incident Management', exact: true }).or(page.getByText('Incident Management', { exact: true }));
-        this.incidentOverviewHeading = page.getByRole('heading', { name: 'Incidents Overview' });
+        this.incidentOverviewHeading = page.getByRole('heading', { name: /incidents overview/i }).first().or(page.locator('h6').filter({ hasText: /incidents overview/i }).first());
         this.searchInput = page.getByPlaceholder('Search', { exact: false }).or(page.getByRole('textbox', { name: 'Search' }));
         this.filterTableButton = page.getByRole('button', { name: /filter table|filter/i });
         this.viewColumnButton = page.getByRole('button', { name: /view column|columns/i });
