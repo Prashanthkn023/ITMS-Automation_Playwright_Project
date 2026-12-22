@@ -18,8 +18,9 @@ on:
 permissions:
   contents: read
 
+# Prevent overlapping ITMS production runs
 concurrency:
-  group: itms-playwright-${{ github.ref }}
+  group: itms-playwright-production
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +30,7 @@ jobs:
     timeout-minutes: 60
 
     env:
-      # GitHub Repository Variables
+      # GitHub Repository Variable
       ITMS_BASE_URL: ${{ vars.ITMS_BASE_URL || 'https://itms.gctp.in' }}
 
       # GitHub Repository Secrets
@@ -39,10 +40,11 @@ jobs:
       CI: "true"
 
     steps:
-
-      # 1. Checkout repository
+      # 1. Checkout Prod branch
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: Prod
 
       # 2. Set up Node.js
       - name: Set up Node.js
@@ -62,15 +64,34 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 5. Verify Allure dependency
+      # 5. Validate ITMS configuration and secrets
+      - name: Validate ITMS Configuration
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:ITMS_BASE_URL)) {
+            throw "ITMS_BASE_URL is missing."
+          }
+
+          if ([string]::IsNullOrWhiteSpace($env:ITMS_USERNAME)) {
+            throw "ITMS_USERNAME secret is missing."
+          }
+
+          if ([string]::IsNullOrWhiteSpace($env:ITMS_PASSWORD)) {
+            throw "ITMS_PASSWORD secret is missing."
+          }
+
+          Write-Host "ITMS configuration and required secrets are available."
+          Write-Host "Base URL: $env:ITMS_BASE_URL"
+
+      # 6. Verify Allure dependency
       - name: Verify Allure dependency
         run: npm ls allure-playwright
 
-      # 6. Install Playwright Chromium
+      # 7. Install Playwright Chromium
       - name: Install Playwright Chromium
         run: npx playwright install chromium
 
-      # 7. ITMS network diagnostics
+      # 8. ITMS network diagnostics
       - name: Network Diagnostics
         shell: pwsh
         continue-on-error: true
@@ -83,9 +104,10 @@ jobs:
           Write-Host "`nHTTPS: itms.gctp.in"
           try {
             $response = Invoke-WebRequest `
-              -Uri "https://itms.gctp.in" `
+              -Uri "$env:ITMS_BASE_URL" `
               -Method Head `
               -TimeoutSec 30
+
             Write-Host "Status: $($response.StatusCode)"
           }
           catch {
@@ -94,7 +116,7 @@ jobs:
 
           Write-Host "`n===== DIAGNOSTICS COMPLETE ====="
 
-      # 8. Clean previous reports
+      # 9. Clean previous reports
       - name: Clean Previous Reports
         shell: pwsh
         run: |
@@ -115,7 +137,7 @@ jobs:
 
           Write-Host "Previous reports cleared."
 
-      # 9. Run approved read-only production tests
+      # 10. Run approved read-only production tests
       - name: Run ITMS Playwright Tests
         run: >
           npx playwright test
@@ -123,7 +145,7 @@ jobs:
           --workers=1
           --grep-invert "@negative|@reliability|@security|@edge|@active"
 
-      # 10. Generate Allure HTML report
+      # 11. Generate Allure HTML report
       - name: Generate Allure HTML Report
         if: always()
         shell: pwsh
@@ -148,7 +170,7 @@ jobs:
             Write-Host "No Allure results found."
           }
 
-      # 11. Upload Allure raw results
+      # 12. Upload Allure raw results
       - name: Upload Allure Results
         if: always()
         uses: actions/upload-artifact@v4
@@ -158,7 +180,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      # 12. Upload Allure HTML report
+      # 13. Upload Allure HTML report
       - name: Upload Allure HTML Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -168,7 +190,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      # 13. Upload Playwright HTML report
+      # 14. Upload Playwright HTML report
       - name: Upload Playwright Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -178,7 +200,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      # 14. Upload JUnit test results
+      # 15. Upload JUnit test results
       - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@v4
@@ -188,7 +210,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      # 15. Upload ITMS Excel Automation Report
+      # 16. Upload ITMS Excel Automation Report
       - name: Upload ITMS Excel Report
         if: always()
         uses: actions/upload-artifact@v4
