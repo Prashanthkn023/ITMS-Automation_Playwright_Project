@@ -90,7 +90,7 @@ pipeline {
                             passwordVariable: 'ITMS_PASSWORD'
                         )
                     ]) {
-                        bat 'npx playwright test --project=chromium --workers=1 --grep-invert "@negative|@reliability|@security|@edge|@active"'
+                        bat npx playwright test --project=chromium-login --workers=5 --grep "@negative|@reliability|@security|@edge|@active"
                     }
                 }
             }
