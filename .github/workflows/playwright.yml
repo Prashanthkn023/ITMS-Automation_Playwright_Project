@@ -140,7 +140,7 @@ jobs:
       # 10. Run approved read-only production tests
       - name: Run ITMS Playwright Tests
         run: >
-          npx playwright test --project=chromium --workers=1 --grep "@negative|@reliability|@security|@edge|@active"
+         npx playwright test --project=chromium-login --workers=5 --grep "@negative|@reliability|@security|@edge|@active"
       # 11. Generate Allure HTML report
       - name: Generate Allure HTML Report
         if: always()
