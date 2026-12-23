@@ -4,8 +4,8 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "G:\\Drive D\\ITMS-Playwright\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "tests/debug_nav.spec.ts",
-      "--project=chromium"
+      "tests/edge-cases/ITMS_Login_EdgeCases.spec.ts",
+      "--project=webkit-login"
     ],
     "configFile": "G:\\Drive D\\ITMS-Playwright\\playwright.config.ts",
     "rootDir": "G:/Drive D/ITMS-Playwright/tests",
@@ -19,16 +19,16 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
-      "actualWorkers": 1
+      "actualWorkers": 4
     },
     "preserveOutput": "always",
     "projects": [
       {
         "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
         "repeatEach": 1,
-        "retries": 2,
+        "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 4
         },
         "id": "setup",
         "name": "setup",
@@ -42,14 +42,16 @@
       {
         "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
         "repeatEach": 1,
-        "retries": 2,
+        "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 4
         },
         "id": "chromium",
         "name": "chromium",
         "testDir": "G:/Drive D/ITMS-Playwright/tests",
-        "testIgnore": [],
+        "testIgnore": [
+          "/.*Login.*\\.spec\\.ts/"
+        ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
         ],
@@ -58,14 +60,32 @@
       {
         "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
         "repeatEach": 1,
-        "retries": 2,
+        "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 4
+        },
+        "id": "chromium-login",
+        "name": "chromium-login",
+        "testDir": "G:/Drive D/ITMS-Playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*Login.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
         },
         "id": "firefox",
         "name": "firefox",
         "testDir": "G:/Drive D/ITMS-Playwright/tests",
-        "testIgnore": [],
+        "testIgnore": [
+          "/.*Login.*\\.spec\\.ts/"
+        ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
         ],
@@ -74,16 +94,50 @@
       {
         "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
         "repeatEach": 1,
-        "retries": 2,
+        "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 4
+        },
+        "id": "firefox-login",
+        "name": "firefox-login",
+        "testDir": "G:/Drive D/ITMS-Playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*Login.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
         },
         "id": "webkit",
         "name": "webkit",
         "testDir": "G:/Drive D/ITMS-Playwright/tests",
-        "testIgnore": [],
+        "testIgnore": [
+          "/.*Login.*\\.spec\\.ts/"
+        ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "G:/Drive D/ITMS-Playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "webkit-login",
+        "name": "webkit-login",
+        "testDir": "G:/Drive D/ITMS-Playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*Login.*\\.spec\\.ts/"
         ],
         "timeout": 90000
       }
@@ -94,21 +148,21 @@
         "grepInvert": null,
         "outputDir": "G:\\Drive D\\ITMS-Playwright\\test-results",
         "repeatEach": 1,
-        "retries": 2,
+        "retries": 0,
         "metadata": {
-          "actualWorkers": 1
+          "actualWorkers": 4
         },
-        "name": "chromium",
+        "name": "webkit-login",
         "testDir": "G:\\Drive D\\ITMS-Playwright\\tests",
         "snapshotDir": "G:\\Drive D\\ITMS-Playwright\\tests",
         "testIgnore": [],
-        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "testMatch": {},
         "timeout": 90000,
         "use": {
           "trace": "on-first-retry",
           "navigationTimeout": 60000,
           "actionTimeout": 30000,
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
           "locale": "en-US",
           "timezoneId": "Asia/Kolkata",
           "extraHTTPHeaders": {
@@ -119,25 +173,17 @@
             "height": 720
           },
           "screen": {
-            "width": 1920,
-            "height": 1080
+            "width": 1792,
+            "height": 1120
           },
-          "deviceScaleFactor": 1,
+          "deviceScaleFactor": 2,
           "isMobile": false,
           "hasTouch": false,
-          "defaultBrowserType": "chromium",
-          "storageState": "playwright/.auth/user.json",
-          "launchOptions": {
-            "args": [
-              "--disable-blink-features=AutomationControlled"
-            ]
-          }
+          "defaultBrowserType": "webkit"
         },
-        "dependencies": [
-          "setup"
-        ],
+        "dependencies": [],
         "ignoreSnapshots": false,
-        "__projectId": "chromium"
+        "__projectId": "webkit-login"
       }
     ],
     "quiet": false,
@@ -178,113 +224,187 @@
     "updateSnapshots": "default",
     "updateSourceMethod": "patch",
     "version": "1.65.2",
-    "workers": 2,
+    "workers": 5,
     "webServer": null
   },
   "suites": [
     {
-      "title": "auth.setup.ts",
-      "file": "auth.setup.ts",
+      "title": "edge-cases\\ITMS_Login_EdgeCases.spec.ts",
+      "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [
+      "specs": [],
+      "suites": [
         {
-          "title": "authenticate",
-          "ok": true,
-          "tags": [],
-          "tests": [
+          "title": "ITMS Login Corner and Edge Case Testing",
+          "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
             {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "setup",
-              "projectName": "setup",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 37951,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T10:45:26.662Z",
-                  "annotations": [],
-                  "attachments": []
-                }
+              "title": "ITMS-LOGIN-EDGE-02 - Leading and trailing whitespace padding @edge",
+              "ok": true,
+              "tags": [
+                "edge"
               ],
-              "status": "expected"
-            }
-          ],
-          "id": "17e3fe6f4d9d8bd79c6b-60f085b113a677673906",
-          "file": "auth.setup.ts",
-          "line": 10,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "debug_nav.spec.ts",
-      "file": "debug_nav.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "debug navigation",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
+              "tests": [
                 {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 36924,
-                  "errors": [],
-                  "stdout": [
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-login",
+                  "projectName": "webkit-login",
+                  "results": [
                     {
-                      "text": "Navigating to https://itms.gctp.in/ ...\n"
-                    },
-                    {
-                      "text": "Status: \u001b[33m200\u001b[39m\n"
-                    },
-                    {
-                      "text": "Content length: \u001b[33m69819\u001b[39m\n"
-                    },
-                    {
-                      "text": "Title: Chennai ITMS Platform\n"
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 19417,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T05:00:47.210Z",
+                      "annotations": [],
+                      "attachments": []
                     }
                   ],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-22T10:46:26.427Z",
-                  "annotations": [],
-                  "attachments": []
+                  "status": "expected"
                 }
               ],
-              "status": "expected"
+              "id": "9d7fb93273e78bb80d8a-c66f362b82a8b1fd6fc3",
+              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+              "line": 24,
+              "column": 5
+            },
+            {
+              "title": "ITMS-LOGIN-EDGE-03 - Unicode and emoji input handling @edge",
+              "ok": true,
+              "tags": [
+                "edge"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-login",
+                  "projectName": "webkit-login",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 25237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T05:00:46.612Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d7fb93273e78bb80d8a-4e5777f05cbfda016a17",
+              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "ITMS-LOGIN-EDGE-04 - Rapid multiple login button clicks (debouncing) @edge",
+              "ok": true,
+              "tags": [
+                "edge"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-login",
+                  "projectName": "webkit-login",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 21112,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T05:00:46.611Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d7fb93273e78bb80d8a-27d9f36625d80c9d9fbb",
+              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+              "line": 54,
+              "column": 5
             }
           ],
-          "id": "4945db884997667d8c1a-944347eae14587ae9194",
-          "file": "debug_nav.spec.ts",
-          "line": 3,
-          "column": 1
+          "suites": [
+            {
+              "title": "ITMS-LOGIN-EDGE-01 Timeout Configuration",
+              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+              "line": 6,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "ITMS-LOGIN-EDGE-01 - Extreme input lengths (boundary value analysis) @edge",
+                  "ok": true,
+                  "tags": [
+                    "edge"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "webkit-login",
+                      "projectName": "webkit-login",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 22914,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-23T05:00:46.602Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9d7fb93273e78bb80d8a-7369e7726ba7b39f8478",
+                  "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+                  "line": 9,
+                  "column": 9
+                }
+              ]
+            }
+          ]
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-22T10:45:22.369Z",
-    "duration": 151631.08299999998,
-    "expected": 2,
+    "startTime": "2026-12-23T05:00:44.735Z",
+    "duration": 27471.325,
+    "expected": 4,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
