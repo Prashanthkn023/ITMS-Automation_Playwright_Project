@@ -91,31 +91,38 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install chromium
 
-      # 8. ITMS network diagnostics
+           # 8. ITMS network diagnostics
       - name: Network Diagnostics
         shell: pwsh
         continue-on-error: true
         run: |
           Write-Host "===== ITMS NETWORK DIAGNOSTICS ====="
 
-          Write-Host "`nDNS: itms.gctp.in"
-          Resolve-DnsName itms.gctp.in -ErrorAction Continue
+          Write-Host "`n1. DNS Resolution"
+          try {
+            Resolve-DnsName itms.gctp.in -ErrorAction Stop
+          }
+          catch {
+            Write-Host "DNS FAILED: $_"
+          }
 
-          Write-Host "`nHTTPS: itms.gctp.in"
+          Write-Host "`n2. TCP Port 443"
+          Test-NetConnection itms.gctp.in -Port 443
+
+          Write-Host "`n3. HTTPS GET Request"
           try {
             $response = Invoke-WebRequest `
               -Uri "$env:ITMS_BASE_URL" `
-              -Method Head `
+              -Method Get `
               -TimeoutSec 30
 
-            Write-Host "Status: $($response.StatusCode)"
+            Write-Host "HTTP Status: $($response.StatusCode)"
           }
           catch {
-            Write-Host "Connection failed: $_"
+            Write-Host "HTTPS REQUEST FAILED: $_"
           }
 
           Write-Host "`n===== DIAGNOSTICS COMPLETE ====="
-
       # 9. Clean previous reports
       - name: Clean Previous Reports
         shell: pwsh
