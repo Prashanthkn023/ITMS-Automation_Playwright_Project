@@ -61,6 +61,7 @@ test.describe('ITMS Login Functional Testing', () => {
         const baseUrl = process.env.ITMS_BASE_URL ?? 'https://itms.gctp.in';
         const productionHost = new URL(baseUrl).hostname === 'itms.gctp.in';
         test.skip(productionHost || process.env.ALLOW_ACTIVE_TESTS !== 'true', 'Active failed-login test is disabled on production or without ALLOW_ACTIVE_TESTS=true.');
+
         test.skip(!itmsLoginData.credentials.username || !itmsLoginData.credentials.password, 'Active failed-login test requires configured test credentials.');
         const loginPage = new ITMSLoginPage(page, itmsLoginData.messages);
         await test.step('Submit one failed login attempt', async () => {

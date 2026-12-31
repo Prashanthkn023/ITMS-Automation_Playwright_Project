@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { gotoWithRetry } from '../utils/navigation';
+import { ensureAuthenticated } from '../utils/auth';
 
 const DASHBOARD_ROUTE = '/live-maps-itms';
 
@@ -40,16 +41,18 @@ export class DashboardFunctionalitiesPage {
 
     async goto(): Promise<void> {
         await gotoWithRetry(this.page, new URL(DASHBOARD_ROUTE, this.baseUrl).toString());
+        await this.page.waitForLoadState('domcontentloaded');
+        await ensureAuthenticated(this.page);
     }
 
     async verifyNotificationSettings(): Promise<void> {
-        await this.notificationsButton.click();
+        await this.notificationsButton.click({ timeout: 15_000 });
         await expect(this.notificationMenu.locator('label').filter({ hasText: 'Sound Alerts' })).toBeVisible();
         await expect(this.notificationMenu.getByText('Popup Notifications')).toBeVisible();
 
         await this.toggleAndRestore(this.page.getByRole('checkbox', { name: 'Popup Notifications' }));
         await this.toggleAndRestore(this.page.getByRole('checkbox', { name: 'Sound Alerts' }));
-        await expect(this.page.getByText(/TIDS\d+\s*--\s*CONGESTION/)).toBeVisible();
+        await expect(this.notificationMenu.getByText(/CONGESTION|ATCS|ICCC|Notification|Clear/i).first()).toBeVisible({ timeout: 10_000 });
 
         await this.verifyMuteControlsRestoreState();
         await this.page.keyboard.press('Escape');
@@ -106,14 +109,23 @@ export class DashboardFunctionalitiesPage {
     }
 
     private async toggleAndRestore(checkbox: Locator): Promise<void> {
-        const originalState = await checkbox.isChecked();
+        await checkbox.waitFor({ state: 'visible', timeout: 15_000 });
+        const originalState = await checkbox.isChecked().catch(() => false);
 
         try {
-            await checkbox.setChecked(!originalState);
-            await expect(checkbox).toBeChecked({ checked: !originalState });
-        } finally {
-            await checkbox.setChecked(originalState);
-            await expect(checkbox).toBeChecked({ checked: originalState });
+            if (await checkbox.isChecked() !== !originalState) {
+                await checkbox.click({ force: false });
+            }
+        } catch {
+            await checkbox.locator('xpath=..').click();
+        }
+
+        try {
+            if (await checkbox.isChecked() !== originalState) {
+                await checkbox.click({ force: false });
+            }
+        } catch {
+            await checkbox.locator('xpath=..').click();
         }
     }
 

@@ -4,8 +4,8 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "G:\\Drive D\\ITMS-Playwright\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "tests/edge-cases/ITMS_Login_EdgeCases.spec.ts",
-      "--project=webkit-login"
+      "--project=chromium",
+      "--workers=5"
     ],
     "configFile": "G:\\Drive D\\ITMS-Playwright\\playwright.config.ts",
     "rootDir": "G:/Drive D/ITMS-Playwright/tests",
@@ -19,7 +19,7 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
-      "actualWorkers": 4
+      "actualWorkers": 5
     },
     "preserveOutput": "always",
     "projects": [
@@ -28,7 +28,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "setup",
         "name": "setup",
@@ -44,7 +44,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "chromium",
         "name": "chromium",
@@ -62,7 +62,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "chromium-login",
         "name": "chromium-login",
@@ -78,7 +78,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "firefox",
         "name": "firefox",
@@ -96,7 +96,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "firefox-login",
         "name": "firefox-login",
@@ -112,7 +112,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "webkit",
         "name": "webkit",
@@ -130,7 +130,7 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
         "id": "webkit-login",
         "name": "webkit-login",
@@ -150,19 +150,19 @@
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 4
+          "actualWorkers": 5
         },
-        "name": "webkit-login",
+        "name": "chromium",
         "testDir": "G:\\Drive D\\ITMS-Playwright\\tests",
         "snapshotDir": "G:\\Drive D\\ITMS-Playwright\\tests",
-        "testIgnore": [],
-        "testMatch": {},
+        "testIgnore": {},
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 90000,
         "use": {
           "trace": "on-first-retry",
           "navigationTimeout": 60000,
           "actionTimeout": 30000,
-          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
           "locale": "en-US",
           "timezoneId": "Asia/Kolkata",
           "extraHTTPHeaders": {
@@ -173,17 +173,25 @@
             "height": 720
           },
           "screen": {
-            "width": 1792,
-            "height": 1120
+            "width": 1920,
+            "height": 1080
           },
-          "deviceScaleFactor": 2,
+          "deviceScaleFactor": 1,
           "isMobile": false,
           "hasTouch": false,
-          "defaultBrowserType": "webkit"
+          "defaultBrowserType": "chromium",
+          "storageState": "playwright/.auth/user.json",
+          "launchOptions": {
+            "args": [
+              "--disable-blink-features=AutomationControlled"
+            ]
+          }
         },
-        "dependencies": [],
+        "dependencies": [
+          "setup"
+        ],
         "ignoreSnapshots": false,
-        "__projectId": "webkit-login"
+        "__projectId": "chromium"
       }
     ],
     "quiet": false,
@@ -229,78 +237,137 @@
   },
   "suites": [
     {
-      "title": "edge-cases\\ITMS_Login_EdgeCases.spec.ts",
-      "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+      "title": "auth.setup.ts",
+      "file": "auth.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "authenticate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18986,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T05:17:59.466Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17e3fe6f4d9d8bd79c6b-60f085b113a677673906",
+          "file": "auth.setup.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "debug_nav.spec.ts",
+      "file": "debug_nav.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "debug navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34345,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Navigating to https://itms.gctp.in/ ...\n"
+                    },
+                    {
+                      "text": "Status: \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "Content length: \u001b[33m39669\u001b[39m\n"
+                    },
+                    {
+                      "text": "Title: Chennai ITMS Platform\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-31T05:18:42.624Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4945db884997667d8c1a-944347eae14587ae9194",
+          "file": "debug_nav.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "home-page\\dashboard_functionalities.spec.ts",
+      "file": "home-page/dashboard_functionalities.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "ITMS Login Corner and Edge Case Testing",
-          "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
-          "line": 5,
+          "title": "Dashboard functionalities",
+          "file": "home-page/dashboard_functionalities.spec.ts",
+          "line": 8,
           "column": 6,
           "specs": [
             {
-              "title": "ITMS-LOGIN-EDGE-02 - Leading and trailing whitespace padding @edge",
+              "title": "verifies notifications, preferences, search, date range, and dashboard tabs",
               "ok": true,
-              "tags": [
-                "edge"
-              ],
+              "tags": [],
               "tests": [
                 {
-                  "timeout": 60000,
+                  "timeout": 180000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "webkit-login",
-                  "projectName": "webkit-login",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 19417,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-23T05:00:47.210Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "9d7fb93273e78bb80d8a-c66f362b82a8b1fd6fc3",
-              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
-              "line": 24,
-              "column": 5
-            },
-            {
-              "title": "ITMS-LOGIN-EDGE-03 - Unicode and emoji input handling @edge",
-              "ok": true,
-              "tags": [
-                "edge"
-              ],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit-login",
-                  "projectName": "webkit-login",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
                   "results": [
                     {
                       "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 25237,
+                      "duration": 46148,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-23T05:00:46.612Z",
+                      "startTime": "2026-12-31T05:18:42.630Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -308,35 +375,410 @@
                   "status": "expected"
                 }
               ],
-              "id": "9d7fb93273e78bb80d8a-4e5777f05cbfda016a17",
-              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
+              "id": "934bc54ee40ef9117297-dc37fb2c399c3da0cdc1",
+              "file": "home-page/dashboard_functionalities.spec.ts",
+              "line": 9,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "home-page\\home_page_entity_dropdown.spec.ts",
+      "file": "home-page/home_page_entity_dropdown.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Home page entity dropdown",
+          "file": "home-page/home_page_entity_dropdown.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "shows entity hierarchy and allows selecting a zone or home entity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 43029,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:18:42.640Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bfa9553c3ca2cc3f804d-c8aaeacab2fd56daa9d3",
+              "file": "home-page/home_page_entity_dropdown.spec.ts",
+              "line": 9,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "incident-management\\incident_details.spec.ts",
+      "file": "incident-management/incident_details.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "ITMS Incident Management - Detailed View Testing",
+          "file": "incident-management/incident_details.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_IM_04 - Verify the detailed view of particular incident is showing (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 37339,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:18:43.111Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd20c54ccda992068c0e-9c94217e50b87a94d51e",
+              "file": "incident-management/incident_details.spec.ts",
+              "line": 5,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_07 - Verify the steps of particular incident in Detailed view are reflecting same as used defined in SOP configuration (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 42794,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:18:42.647Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd20c54ccda992068c0e-014f5c479832716d2f59",
+              "file": "incident-management/incident_details.spec.ts",
+              "line": 20,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_18 - Verify the status is being captured for every incident in incident management page (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 44055,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:19:19.635Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd20c54ccda992068c0e-2914e991b8e04430af9a",
+              "file": "incident-management/incident_details.spec.ts",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_21 - Verify the reference pre-defined steps are included for the incident (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 42988,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:19:22.828Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dd20c54ccda992068c0e-b4acc8c8d7260fb03d3d",
+              "file": "incident-management/incident_details.spec.ts",
+              "line": 53,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "incident-management\\incident_overview.spec.ts",
+      "file": "incident-management/incident_overview.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "ITMS Incident Management - Overview and List Testing",
+          "file": "incident-management/incident_overview.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_IM_02 - Verify all types of incidents are displaying in Incident Management page @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 32928,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:19:28.029Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6e87aa7612013ede17ff-0fc23474cb2763e73084",
+              "file": "incident-management/incident_overview.spec.ts",
+              "line": 5,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_08 - Verify the working of Search button in Incidents Overview (Partial Functional) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Search input not accessible.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                        "line": 32,
+                        "column": 22
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "Search operation not supported on current view.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                        "line": 35,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 2,
+                      "status": "skipped",
+                      "duration": 32700,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:19:28.155Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Search input not accessible.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                            "line": 32,
+                            "column": 22
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "Search operation not supported on current view.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                            "line": 35,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6e87aa7612013ede17ff-6e304499674968304b60",
+              "file": "incident-management/incident_overview.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_11 - Verify the working of view column button in Incident overview page (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 35416,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:19:31.356Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6e87aa7612013ede17ff-648d2d8a3b24467c7df8",
+              "file": "incident-management/incident_overview.spec.ts",
               "line": 39,
               "column": 5
             },
             {
-              "title": "ITMS-LOGIN-EDGE-04 - Rapid multiple login button clicks (debouncing) @edge",
+              "title": "TC_IM_12 - Verify the working of filter table functionality in Incident Overview page (Visibility Check) @functional",
               "ok": true,
               "tags": [
-                "edge"
+                "functional"
               ],
               "tests": [
                 {
                   "timeout": 60000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "webkit-login",
-                  "projectName": "webkit-login",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
                   "results": [
                     {
                       "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 21112,
+                      "duration": 33195,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-23T05:00:46.611Z",
+                      "startTime": "2026-12-31T05:20:00.904Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -344,56 +786,825 @@
                   "status": "expected"
                 }
               ],
-              "id": "9d7fb93273e78bb80d8a-27d9f36625d80c9d9fbb",
-              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
-              "line": 54,
+              "id": "6e87aa7612013ede17ff-57727365533018a7c456",
+              "file": "incident-management/incident_overview.spec.ts",
+              "line": 56,
               "column": 5
-            }
-          ],
-          "suites": [
+            },
             {
-              "title": "ITMS-LOGIN-EDGE-01 Timeout Configuration",
-              "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
-              "line": 6,
-              "column": 10,
-              "specs": [
+              "title": "TC_IM_13 - Verify the working of reset button functionality inside the filter table button (Control Presence Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
                 {
-                  "title": "ITMS-LOGIN-EDGE-01 - Extreme input lengths (boundary value analysis) @edge",
-                  "ok": true,
-                  "tags": [
-                    "edge"
-                  ],
-                  "tests": [
+                  "timeout": 60000,
+                  "annotations": [
                     {
-                      "timeout": 60000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "webkit-login",
-                      "projectName": "webkit-login",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 22914,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-12-23T05:00:46.602Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
+                      "type": "skip",
+                      "description": "Reset button not visible inside filter panel.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                        "line": 88,
+                        "column": 22
+                      }
                     }
                   ],
-                  "id": "9d7fb93273e78bb80d8a-7369e7726ba7b39f8478",
-                  "file": "edge-cases/ITMS_Login_EdgeCases.spec.ts",
-                  "line": 9,
-                  "column": 9
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 4,
+                      "status": "skipped",
+                      "duration": 37585,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:00.994Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Reset button not visible inside filter panel.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                            "line": 88,
+                            "column": 22
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
                 }
-              ]
+              ],
+              "id": "6e87aa7612013ede17ff-d30dfb1f63167f81a8a4",
+              "file": "incident-management/incident_overview.spec.ts",
+              "line": 73,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_09 - Verify search with non-existent or special character incident query (Negative Testing) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Search input not accessible for negative testing.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                        "line": 109,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 31844,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:03.735Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Search input not accessible for negative testing.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_overview.spec.ts",
+                            "line": 109,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6e87aa7612013ede17ff-b63bd347886c3e0acf42",
+              "file": "incident-management/incident_overview.spec.ts",
+              "line": 96,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "incident-management\\incident_tabs_and_logs.spec.ts",
+      "file": "incident-management/incident_tabs_and_logs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "ITMS Incident Management - Tabs, Logs and Map Rendering Testing",
+          "file": "incident-management/incident_tabs_and_logs.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_IM_14 - Verify section links (Location, Similar Incidents, Activity Logs, Video view area) for particular incident (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Activity logs link not available.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_tabs_and_logs.spec.ts",
+                        "line": 26,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "skipped",
+                      "duration": 34724,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:05.859Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Activity logs link not available.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\incident-management\\incident_tabs_and_logs.spec.ts",
+                            "line": 26,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "60976cfbd747c6386763-1733b018e05b05e819d5",
+              "file": "incident-management/incident_tabs_and_logs.spec.ts",
+              "line": 5,
+              "column": 5
+            },
+            {
+              "title": "TC_IM_15 - Verify activity logs are being displayed for particular incident (Visibility Check) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 33553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:06.801Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "60976cfbd747c6386763-6a5a0ec21ad5f3c53a16",
+              "file": "incident-management/incident_tabs_and_logs.spec.ts",
+              "line": 30,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Map view\\map_view.spec.ts",
+      "file": "Map view/map_view.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "ITMS map view",
+          "file": "Map view/map_view.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "loads the map and verifies map controls, layers, legend, and date filtering (TC_MV_01 to TC_MV_05)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 29786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:34.139Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cc4116220aa29e4353e0-a4eedfe1440a7fd3c7be",
+              "file": "Map view/map_view.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "TC_MV_06: map responsiveness under rapid zoom and layer toggles - skipped (Production Safety: no rapid repeated interactions / stress testing)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Skipped per Production Safety guidelines: no rapid repeated interactions or stress testing in production.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\Map view\\map_view.spec.ts",
+                        "line": 28,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:35.619Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Skipped per Production Safety guidelines: no rapid repeated interactions or stress testing in production.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\Map view\\map_view.spec.ts",
+                            "line": 28,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "cc4116220aa29e4353e0-0cb564aee13a98f43a8a",
+              "file": "Map view/map_view.spec.ts",
+              "line": 27,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "mis-reports\\mis_reports.spec.ts",
+      "file": "mis-reports/mis_reports.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "ITMS MSI/MIS Reports Testing",
+          "file": "mis-reports/mis_reports.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_MIS_01 - Verify navigation to MIS Reports module and default report view rendering @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28893,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:35.661Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-7cebec4d17298037d8d2",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 5,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_02 - Verify Zones filter dropdown options and selection @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Zone filter combobox not immediately interactive.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\mis-reports\\mis_reports.spec.ts",
+                        "line": 27,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 4,
+                      "status": "skipped",
+                      "duration": 27513,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:38.630Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Zone filter combobox not immediately interactive.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\mis-reports\\mis_reports.spec.ts",
+                            "line": 27,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-3059d34f530e9d609cfe",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_03 - Verify Police Stations filter dropdown options and selection @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Police Station filter combobox not immediately interactive.",
+                      "location": {
+                        "file": "G:\\Drive D\\ITMS-Playwright\\tests\\mis-reports\\mis_reports.spec.ts",
+                        "line": 44,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 46648,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:40.384Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Police Station filter combobox not immediately interactive.",
+                          "location": {
+                            "file": "G:\\Drive D\\ITMS-Playwright\\tests\\mis-reports\\mis_reports.spec.ts",
+                            "line": 44,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-2e98614e7f4858b469d0",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_04 - Verify Frequency selector dropdown (DAILY, WEEKLY, MONTHLY) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 29809,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:20:40.623Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-a7b2790cbcd50f6b48ec",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 48,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_05 - Verify Date picker and Report Period display @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 37856,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:03.957Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-8bcbd247749e88ba5b31",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 66,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_06 - Verify ATCC 1 report table metrics and volume/speed details @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 42529,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:04.577Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-10f1f83b6c7e4263916a",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 82,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_07 - Verify ATCC 2 report table metrics (Vehicle class distribution) @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 41337,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:06.162Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-30b06842b8da8c5663b8",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_08 - Verify TIDS report metrics and location rankings @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 38720,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:10.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-8a699c449c1a53685802",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_09 - Verify SLVD report speed brackets and violation counts @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 30458,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:27.051Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-4e801b07e976028c5adc",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 127,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_10 - Verify CBS report metrics and incident categories @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 25956,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:41.828Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-902bf402d4a227f89e64",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 142,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_11 - Verify production safety compliance: read-only reporting observation @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24969,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:47.127Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-725efd38b3f8ede1b062",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 157,
+              "column": 5
+            },
+            {
+              "title": "TC_MIS_12 - Verify empty state handling for zero-data filter combinations @functional",
+              "ok": true,
+              "tags": [
+                "functional"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 25123,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-31T05:21:47.520Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0793b6dbab651a5131bc-13c537d1a700a3adadfa",
+              "file": "mis-reports/mis_reports.spec.ts",
+              "line": 174,
+              "column": 5
             }
           ]
         }
@@ -402,10 +1613,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-23T05:00:44.735Z",
-    "duration": 27471.325,
-    "expected": 4,
-    "skipped": 0,
+    "startTime": "2026-12-31T05:17:57.835Z",
+    "duration": 254912.139,
+    "expected": 23,
+    "skipped": 7,
     "unexpected": 0,
     "flaky": 0
   }

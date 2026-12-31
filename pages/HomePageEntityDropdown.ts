@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { gotoWithRetry } from '../utils/navigation';
+import { ensureAuthenticated } from '../utils/auth';
 
 const HOME_ROUTE = '/live-maps-itms';
 export const homePageEntityData = {
@@ -48,10 +49,16 @@ export class HomePageEntityDropdown {
 
     async goto(): Promise<void> {
         await gotoWithRetry(this.page, new URL(HOME_ROUTE, this.baseUrl).toString());
+        await this.page.waitForLoadState('domcontentloaded');
+        await ensureAuthenticated(this.page);
+        const entityBtn = this.page.getByRole('button', { name: homePageEntityData.homeEntity, exact: true });
+        await expect(entityBtn).toBeVisible();
     }
 
     async openEntityDropdown(selectedEntity = homePageEntityData.homeEntity): Promise<void> {
-        await this.page.getByRole('button', { name: selectedEntity, exact: true }).click();
+        const btn = this.page.getByRole('button', { name: selectedEntity, exact: true });
+        await expect(btn).toBeVisible();
+        await btn.click();
         await expect(this.page.getByTitle(homePageEntityData.homeEntity)).toBeVisible();
     }
 

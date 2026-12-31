@@ -10,7 +10,7 @@ on:
   # Run every day at 10 AM, 12 PM, 2 PM and 5 PM IST
   # IST to UTC: 04:30, 06:30, 08:30, 11:30
   schedule:
-    - cron: "30 4,6,8,11 * * *"
+    - cron: "30 4,8,11 * * *"
 
   # Allow manual execution
   workflow_dispatch:
